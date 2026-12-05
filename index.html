@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d90022">
+  <title>FREE Wi-Fi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root{--red:#d90022;--deep:#a9001b;--white:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;font-family:Montserrat,Arial,sans-serif;color:var(--red);background:var(--white);overflow-x:hidden}
+    body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
+    body:before{width:420px;height:420px;background:#ffe3e7;top:-220px;left:-180px;animation:drift 9s ease-in-out infinite alternate}
+    body:after{width:360px;height:360px;background:#ffd0d8;right:-200px;bottom:-180px;animation:drift 11s ease-in-out infinite alternate-reverse}
+    .topbar{height:9px;background:linear-gradient(90deg,var(--deep),#ff536b,var(--red));box-shadow:0 3px 18px #d9002240}
+    main{width:min(100% - 30px,900px);margin:auto;padding:32px 0 54px;text-align:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 17px;border:1px solid #ffd0d8;border-radius:100px;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;animation:fadeDown .8s both}
+    .pulse{width:8px;height:8px;background:var(--red);border-radius:50%;box-shadow:0 0 0 0 #d9002260;animation:pulse 1.7s infinite}
+    h1{font-size:clamp(42px,9vw,82px);line-height:.95;letter-spacing:-4px;margin:24px 0 9px;font-weight:900;animation:rise .9s .1s both}
+    h1 span{color:#f04b63}
+    .sub{font-size:12px;letter-spacing:4px;font-weight:700;color:#a9001b;margin-bottom:27px;animation:rise .9s .2s both}
+    .photo-wrap{position:relative;width:min(100%,390px);margin:0 auto 28px;padding:8px;border-radius:25px;background:linear-gradient(145deg,#ff8294,var(--red),#a9001b);box-shadow:0 22px 55px #b9002830;animation:photoIn 1s .25s both}
+    .photo-wrap:before{content:"";position:absolute;inset:-7px;border:1px solid #ff9cab;border-radius:31px;animation:halo 3s ease-in-out infinite}
+    .photo-wrap img{display:block;width:100%;max-height:590px;object-fit:cover;border-radius:18px}
+    .message{max-width:650px;margin:0 auto 30px;padding:0 10px;color:#a9001b;font-size:clamp(14px,2.6vw,18px);line-height:1.8;font-weight:600;animation:rise .9s .4s both}
+    .message small{display:block;font-size:10px;letter-spacing:2px;color:#ed6b7d;margin-top:5px}
+    .qr-card{position:relative;width:min(100%,430px);margin:0 auto;padding:25px 20px 23px;border:2px solid #ffd0d8;border-radius:28px;background:#fff;box-shadow:0 18px 50px #c4002520;animation:rise 1s .5s both}
+    .qr-card:before{content:"";position:absolute;inset:7px;border:1px dashed #ff9cab;border-radius:20px;pointer-events:none}
+    .qr-label{position:relative;font-size:12px;letter-spacing:4px;font-weight:900;margin-bottom:17px}
+    #qrcode{position:relative;display:flex;justify-content:center;align-items:center;width:260px;height:260px;max-width:100%;margin:auto;padding:12px;background:#fff;border:5px solid var(--red);border-radius:17px;box-shadow:0 9px 24px #d9002220}
+    #qrcode img,#qrcode canvas{max-width:100%;height:auto!important}
+    .qr-fallback{font-size:12px;color:#a9001b;padding:15px}
+    .wifi{position:relative;margin-top:17px;font-size:clamp(27px,6vw,40px);font-weight:900;letter-spacing:1px;color:var(--red)}
+    .wifi-line{width:70px;height:4px;border-radius:9px;background:#ff8294;margin:9px auto 0}
+    .music{margin:26px auto 0;display:inline-flex;align-items:center;gap:10px;padding:13px 21px;border:0;border-radius:100px;background:var(--red);color:#fff;font:800 12px Montserrat,Arial;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 20px #d9002230;transition:transform .2s,background .2s}
+    .music:hover{transform:translateY(-3px);background:var(--deep)}
+    .music .disc{font-size:17px;display:inline-block}
+    .music.playing .disc{animation:spin 3s linear infinite}
+    footer{margin-top:28px;font-size:9px;letter-spacing:3px;font-weight:700;color:#ed6b7d}
+    @keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes photoIn{from{opacity:0;transform:scale(.92) translateY(25px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    @keyframes pulse{70%{box-shadow:0 0 0 9px #d9002200}100%{box-shadow:0 0 0 0 #d9002200}}
+    @keyframes halo{50%{transform:scale(1.025);opacity:.45}}
+    @keyframes drift{to{transform:translate(45px,35px)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:480px){main{padding-top:24px}.photo-wrap{width:min(100%,340px)}#qrcode{width:230px;height:230px}h1{letter-spacing:-2px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="topbar"></div>
+  <main>
+    <div class="eyebrow"><span class="pulse"></span> YOU ARE CONNECTED TO THE VIBE</div>
+    <h1>FREE <span>Wi-Fi</span></h1>
+    <div class="sub">SCAN • CONNECT • ENJOY</div>
+
+    <div class="photo-wrap">
+      <img src="assets/club-africain-image.png" alt="Red and white supporter artwork">
+    </div>
+
+    <p class="message">
+      YOUR MESSAGE WILL APPEAR HERE
+      <small>YOUR WORDS • YOUR STYLE</small>
+    </p>
+
+    <section class="qr-card" aria-label="QR code">
+      <div class="qr-label">SCAN THIS QR CODE</div>
+      <div id="qrcode"><div class="qr-fallback">Preparing your QR code…</div></div>
+      <div class="wifi">FREE Wi-Fi</div>
+      <div class="wifi-line"></div>
+    </section>
+
+    <button class="music" id="musicButton" type="button"><span class="disc">♫</span><span id="musicText">PLAY THE MUSIC</span></button>
+    <audio id="backgroundMusic" src="assets/background-music.mp3" preload="auto" loop></audio>
+    <footer>MADE TO BE SCANNED</footer>
+  </main>
+  <script>
+    const qrBox = document.getElementById('qrcode');
+    const pageAddress = window.location.href.split('#')[0];
+    if (window.QRCode) {
+      qrBox.innerHTML = '';
+      new QRCode(qrBox, {text: pageAddress, width: 230, height: 230, colorDark: '#a9001b', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H});
+    } else {
+      qrBox.innerHTML = '<div class="qr-fallback">QR code library did not load. Connect to the internet and refresh.</div>';
+    }
+    const audio = document.getElementById('backgroundMusic');
+    const button = document.getElementById('musicButton');
+    const label = document.getElementById('musicText');
+    button.addEventListener('click', async () => {
+      if (audio.paused) {
+        try { await audio.play(); label.textContent = 'PAUSE THE MUSIC'; button.classList.add('playing'); }
+        catch (e) { label.textContent = 'TAP TO PLAY MUSIC'; }
+      } else {
+        audio.pause(); label.textContent = 'PLAY THE MUSIC'; button.classList.remove('playing');
+      }
+    });
+    // Browsers may block sound until the visitor taps the music button.
+  </script>
+</body>
+</html>
